@@ -1,0 +1,35 @@
+language = "nix"
+entrypoint = "index.js"
+modules = ["nodejs-20:v8-20.11.1-20240313-b53a479"]
+
+[nix]
+channel = "stable-23_11"
+
+[deployment]
+run = ["npm", "run", "dev"]
+build = ["npm", "install"]
+
+[scripts]
+dev = "npm run dev"
+
+[packager]
+language = "npm"
+
+[packager.features]
+packageSearch = true
+guessImports = true
+enabledForHosting = true
+
+[interpreter]
+[interpreter.command]
+args = [
+  "stderred",
+  "--",
+  "node",
+  "--require",
+  "replit-node-pry",
+  "--experimental-loader",
+  "replit-node-loader",
+  "index.js",
+]
+env = { LD_LIBRARY_PATH = "$REPL_HOME/prybar-nodejs/lib" }
